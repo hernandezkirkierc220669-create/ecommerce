@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBits - Premium Tech Accessories</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>◆ TechBits</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#featured-products" class="nav-link">Featured</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Support</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="search-wrap">
+                        <input type="text" class="search-box" id="search-input" placeholder="Search products..." aria-label="Search products">
+                        <button id="search-btn" class="icon-button" aria-label="Search">
+                            <svg class="icon-svg" width="18" height="18" aria-hidden="true">
+                                <use href="assets/icons.svg#icon-search"></use>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button id="cart-btn" class="icon-button cart-icon" aria-label="Open cart">
+                        <svg class="icon-svg" width="20" height="20" aria-hidden="true">
+                            <use href="assets/icons.svg#icon-cart"></use>
+                        </svg>
+                        <span id="cart-count" class="cart-count">0</span>
+                    </button>
+
+                    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+    <a href="#featured-products" class="mobile-nav-link">Featured</a>
+    <a href="#products" class="mobile-nav-link">Products</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="contact.html" class="mobile-nav-link">Support</a>
+    </div>
+
+    <!-- Hero Section with Featured Orb -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="videos/3D%20Product%20Animation%20Headphones%20Blender.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="featured-orb"></div>
+            <h2>The TechBits Shopping Event</h2>
+            <p>Get curated tech products and accessories with special offers. Shop now — limited time.</p>
+            <button class="cta-btn" onclick="document.getElementById('featured-products').scrollIntoView({behavior: 'smooth'})">
+                Learn more
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="featured-products" class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div id="featured-grid" class="featured-grid">
+                <!-- Featured products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- All Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Products</button>
+                <button class="filter-btn" data-filter="cables">Cables & Adapters</button>
+                <button class="filter-btn" data-filter="chargers">Chargers & Power</button>
+                <button class="filter-btn" data-filter="cases">Cases & Covers</button>
+                <button class="filter-btn" data-filter="audio">Audio & Speakers</button>
+            </div>
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-summary">
+                <h3>Total: ₱<span id="cart-total">0.00</span></h3>
+                <button class="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content product-detail">
+            <span class="close">&times;</span>
+            <div class="product-detail-content">
+                <div class="product-image-container">
+                    <img id="modal-product-image" src="" alt="Product Image">
+                </div>
+                <div class="product-info">
+                    <h2 id="modal-product-name"></h2>
+                    <p id="modal-product-category" class="category"></p>
+                    <div class="rating">
+                        <span id="modal-product-rating">★★★★★</span>
+                        <span id="modal-product-reviews">(0 reviews)</span>
+                    </div>
+                    <p id="modal-product-description" class="description"></p>
+                    <div class="price-section">
+                        <span class="price" id="modal-product-price">₱0.00</span>
+                        <span id="modal-product-stock" class="stock"></span>
+                    </div>
+                    <div class="quantity-selector">
+                        <button id="qty-decrease">-</button>
+                        <input type="number" id="quantity" value="1" min="1">
+                        <button id="qty-increase">+</button>
+                    </div>
+                    <button id="add-to-cart-btn" class="add-to-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About TechBits</h2>
+            <p>At TechBits, we believe that quality tech accessories should be affordable and accessible to everyone. 
+            We carefully curate our selection to bring you the best products from trusted brands. 
+            Our mission is to enhance your tech experience with premium, durable accessories at competitive prices.</p>
+            <a href="about.html" class="learn-more-btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p style="text-align: center; color: var(--text-color); margin-bottom: 2rem;">Have questions? We're here to help!</p>
+            <a href="contact.html" class="learn-more-btn">Visit Contact Page</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 TechBits - All Rights Reserved. Made for School Project</p>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

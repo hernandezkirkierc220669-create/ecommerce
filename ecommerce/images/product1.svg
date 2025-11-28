@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect rx="24" ry="24" width="800" height="600" fill="#0f1724" />
+  <rect x="24" y="24" rx="12" ry="12" width="752" height="552" fill="#111827"/>
+  <text x="50%" y="50%" fill="#9ca3af" font-family="Arial, Helvetica, sans-serif" font-size="48" text-anchor="middle" alignment-baseline="middle">USB-C Charging Cable</text>
+</svg>
